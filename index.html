@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find simple, flavourful recipes for everyday cooking.">
+  <title>The Flavour | Recipes for everyday cooking</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container py-3" aria-label="Main navigation" data-bs-theme="dark">
+      <a class="navbar-brand brand" href="#home"><span class="brand-the">The</span> Flavour<span class="brand-dot">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navigation">
+        <ul class="navbar-nav mx-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="#home" aria-current="page">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#recipes">Recipes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#journal">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <button id="savedButton" class="btn btn-outline-brand d-inline-flex align-items-center gap-2" type="button"><span aria-hidden="true">♡</span> Saved <span id="savedCount" class="saved-count">0</span></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="home" class="container hero-section">
+      <div class="hero row g-0 align-items-stretch">
+        <div class="col-lg-6 hero-copy">
+          <div class="eyebrow"><img class="hot-icon" src="assets/images/scroll.webp" alt=""> Hot Recipes</div>
+          <h1>Spicy delicious<br>chicken wings</h1>
+          <p class="hero-description">Golden, spicy chicken wings with a delicious dipping sauce. Discover simple recipes to bring fresh flavour to your kitchen.</p>
+          <div class="hero-meta d-flex flex-wrap gap-2"><span>◷ &nbsp;30 Minutes</span><span>♨ &nbsp;Chicken</span></div>
+          <div class="hero-actions d-flex flex-wrap gap-3 align-items-center">
+            <div class="hero-author"><img src="assets/images/author.webp" alt=""><div><strong>Kathryn Murphy</strong><small>12 November 2021</small></div></div><button class="btn btn-brand" type="button" data-recipe="wings">View Recipes <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <div class="col-lg-6 hero-photo">
+          <img src="assets/images/wings.webp" alt="Golden glazed chicken wings with a bowl of dipping sauce">
+          <div class="hero-badge"><img src="assets/images/thumb.webp" alt=""><span>Handpicked recipes</span></div>
+        </div>
+      </div>
+
+    </section>
+    <section class="container section-space" id="categories" aria-labelledby="categoriesTitle">
+      <div class="section-heading d-flex justify-content-between align-items-end gap-3 flex-wrap">
+        <div><h2 id="categoriesTitle">Categories</h2></div>
+        <button class="btn btn-outline-brand" type="button" id="allCategories">View All Categories <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-3" id="categoryGrid"></div>
+    </section>
+    <section class="container section-space" id="recipes" aria-labelledby="recipeTitle">
+      <div class="section-heading recipe-heading">
+        <div><h2 id="recipeTitle">Simple and tasty recipes</h2><p class="text-muted-custom mb-0">Discover delicious and easy recipes for every occasion, from breakfast to comforting dinners.</p></div>
+        <div class="recipe-controls">
+          <div class="search-wrap"><span aria-hidden="true">⌕</span><input class="form-control" type="search" id="recipeSearch" placeholder="Search recipes..." aria-label="Search recipes"></div>
+          <select class="form-select" id="sortRecipes" aria-label="Sort recipes"><option value="featured">Featured</option><option value="quickest">Quickest first</option><option value="name">Name A–Z</option></select>
+        </div>
+      </div>
+      <div class="filter-bar d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex flex-wrap gap-2" id="filterBar" aria-label="Filter recipes"></div>
+        <span id="resultCount" aria-live="polite"></span>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="recipeGrid"></div>
+      <div class="empty-state d-none" id="emptyState"><h3>No recipes found</h3><p>Try a different search or clear your filters.</p><button class="btn btn-brand" type="button" id="resetFilters">Clear filters</button></div>
+      <div class="text-center mt-4"><button class="btn btn-outline-brand" type="button" id="loadMore">Show more recipes <span aria-hidden="true">↓</span></button></div>
+    </section>
+    <section class="container section-space" id="about">
+      <div class="about-panel row g-0 align-items-center">
+        <div class="col-lg-6 about-photo"><img src="assets/images/chef-original.webp" alt="Chef holding a freshly prepared dish" loading="lazy"></div>
+        <div class="col-lg-6 about-copy"><h2>Everyone can become a<br>chef in their own kitchen</h2><p>Explore approachable recipes and useful cooking ideas for creating delicious meals at home.</p><a href="#journal" class="btn btn-brand">Learn More <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+    <section class="journal-section section-space" id="journal">
+      <div class="container">
+        <div class="section-heading gallery-heading"><div><h2>Check out The Flavour on Instagram</h2><p class="text-muted-custom mb-0">A little inspiration from the kitchen. Explore our food photo gallery.</p></div></div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="journalGrid"></div><div class="text-center mt-4"><button class="btn btn-brand" type="button" id="galleryButton">View Our Gallery <span aria-hidden="true">↗</span></button></div>
+      </div>
+    </section>
+    <section class="container section-space" id="more-recipes">
+      <div class="section-heading d-flex justify-content-between align-items-end flex-wrap gap-3"><div><h2>Try this delicious recipe<br>to make your day</h2></div><a class="text-link" href="#recipes" id="exploreMore">Browse the collection →</a></div>
+      <div class="row row-cols-2 row-cols-lg-4 g-4" id="recommendationGrid"></div>
+    </section>
+    <section class="container section-space" id="contact">
+      <div class="newsletter text-center">
+        <img class="newsletter-left" src="assets/images/newsletter-veg.webp" alt="" loading="lazy">
+        <img class="newsletter-right" src="assets/images/newsletter-salad.webp" alt="" loading="lazy">
+        <div class="newsletter-content">
+          <h2>Deliciousness to your inbox</h2><p>Join our newsletter for fresh recipe inspiration and delicious ideas.</p>
+          <form id="newsletterForm" class="newsletter-form d-flex flex-column flex-sm-row gap-2"><label class="visually-hidden" for="email">Email address</label><input type="email" class="form-control" id="email" placeholder="Your email address" required><button type="submit" class="btn btn-brand">Subscribe</button></form>
+          <p class="form-message" id="formMessage" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="container footer">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-4 py-4"><div><a class="brand" href="#home"><span class="brand-the">The</span> Flavour<span class="brand-dot">.</span></a><p class="text-muted-custom mb-0 mt-2">Simple recipes, shared with love.</p></div><nav class="footer-links d-flex flex-wrap gap-4" aria-label="Footer navigation"><a href="#recipes">Recipes</a><a href="#journal">Blog</a><a href="#about">About us</a><a href="#contact">Contact</a></nav></div>
+    <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2"><span>© 2026 The Flavour.</span><span>Design reference: Flowbase.co</span></div>
+  </footer>
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 class="modal-title h4" id="detailTitle">Recipe details</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body" id="detailBody"></div></div></div></div>
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
